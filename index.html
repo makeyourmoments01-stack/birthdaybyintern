@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Birthday Surprise | 7 Magical Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #ffe9ef;  /* soft light pink base */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* main container for each page */
+        .page {
+            max-width: 780px;
+            width: 100%;
+            background: #fff5f8;  /* very light pink */
+            border-radius: 48px;
+            box-shadow: 0 20px 35px rgba(255, 105, 150, 0.15);
+            padding: 2rem 1.5rem 2rem;
+            transition: all 0.2s ease;
+            border: 1px solid #ffcdda;
+            text-align: center;
+        }
+
+        /* responsive adjustments */
+        @media (max-width: 600px) {
+            .page {
+                padding: 1.5rem 1rem;
+                border-radius: 32px;
+            }
+            h2 { font-size: 1.5rem; }
+        }
+
+        h2 {
+            color: #c53f6b;
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        .teddy-img-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            margin: 20px auto;
+            display: inline-block;
+        }
+        .teddy-img-btn:active {
+            transform: scale(0.96);
+        }
+        .teddy-img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 12px rgba(170, 60, 90, 0.3));
+            border-radius: 40px;
+            background: #ffdbeb;
+            transition: all 0.2s;
+        }
+
+        .sentence {
+            background: #ffeef3;
+            padding: 12px 20px;
+            border-radius: 60px;
+            color: #ad3f60;
+            font-weight: 500;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: #ffc0d0;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #ab3c5e;
+            cursor: pointer;
+            margin: 20px 10px;
+            transition: 0.15s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            display: inline-block;
+        }
+        .btn:active {
+            transform: scale(0.96);
+            background: #ffb0c2;
+        }
+
+        /* letter style */
+        .birthday-letter {
+            background: #fffafc;
+            border-radius: 32px;
+            padding: 20px;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #8f4c67;
+            border-left: 8px solid #ff99b4;
+            margin: 20px 0;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        /* anime grid */
+        .anime-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .anime-card {
+            width: 200px;
+            position: relative;
+            cursor: pointer;
+        }
+        .anime-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 28px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            background: #ffe2ec;
+            display: block;
+        }
+        .anime-card:active .anime-img {
+            transform: scale(0.97);
+        }
+        .photo-message {
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            background: rgba(210, 70, 110, 0.85);
+            backdrop-filter: blur(3px);
+            color: white;
+            font-weight: bold;
+            padding: 6px 8px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        .anime-card.show-msg .photo-message {
+            opacity: 1;
+        }
+
+        /* wish box */
+        .wish-box {
+            background: #ffeef4;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 32px;
+            width: 90%;
+            max-width: 380px;
+            border: 2px solid #ffb7ca;
+        }
+        .wish-box textarea {
+            width: 100%;
+            border-radius: 24px;
+            border: 1px solid #ffb0c0;
+            padding: 12px;
+            background: #fff9fb;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        .flex-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .page-indicator {
+            background: #ffd9e4;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            color: #b05372;
+            margin-top: 20px;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            margin-top: 20px;
+            color: #e2a0b5;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================== PAGE 1 : Teddy Bear Button ================= -->
+    <div id="page1" class="page">
+        <h2>🎀 A Special Journey 🎀</h2>
+        <button id="teddyBearBtn" class="teddy-img-btn" aria-label="teddy bear button">
+            <!-- Dark pink teddy bear SVG (200x200) looks like a cute bear photo -->
+            <img class="teddy-img" src="tdimage.jpg"
+                 alt="Dark pink teddy bear">
+        </button>
+        <div class="sentence">🧸 please touch the teddy with your gentle finger 🧸</div>
+        <footer>click the teddy to begin</footer>
+    </div>
+
+    <!-- ================== PAGE 2 ================= -->
+    <div id="page2" class="page" style="display: none;">
+        <h2>🌸 A Little Note 🌸</h2>
+        <div class="birthday-letter" style="text-align: center; background: #ffeef4;">
+            💌 "hi sorry for taking your time for 5 minutes and thank you for your patience here I created a surprise for you" 💌
+        </div>
+        <button id="surpriseLetterBtn" class="btn">📬 Surprise Letter 📬</button>
+        <footer>Next step →</footer>
+    </div>
+
+    <!-- ================== PAGE 3 ================= -->
+    <div id="page3" class="page" style="display: none;">
+        <h2>🎵 Melody Touch 🎵</h2>
+        <div class="sentence">"Hold up, it will be so nice with music right."</div>
+        <button id="playMusicBtn" class="btn">🎶 Play Music 🎶</button>
+        <footer>tap play & feel the vibe</footer>
+    </div>
+
+    <!-- ================== PAGE 4 (Birthday Letter + memories button) ================= -->
+    <div id="page4" class="page" style="display: none;">
+        <h2>💌 Birthday Letter For You 💌</h2>
+        <div class="birthday-letter">
+            💖 My Dearest Love, 💖<br><br>
+            On this beautiful day, I just want to remind you how incredibly special you are.  
+            Every moment with you feels like a dream. Your smile lights up my world, and your laughter is my favorite melody.  
+            I wish you a birthday filled with boundless joy, sweet surprises, and all the love your heart can hold.  
+            You are my sunshine, my anchor, and my greatest adventure. I can't wait to create forever with you.  
+            <br><br>✨ Happy Birthday, my princess! ✨<br>
+            — With all my love, your boy.
+        </div>
+        <button id="memoriesBtn" class="btn">📸 Memories 📸</button>
+    </div>
+
+    <!-- ================== PAGE 5 : four anime pictures + click to wish ================= -->
+    <div id="page5" class="page" style="display: none;">
+        <h2>✨ Beautiful Memories ✨</h2>
+        <div class="anime-grid" id="animeGrid">
+            <!-- four anime picture cards (200x200 SVG drawings) -->
+            <div class="anime-card" data-msg="🌸 Like cherry blossom, her innocence blooms 🌸">
+                <img class="anime-img" src="ani1.jpg">
+                <div class="photo-message"></div>
+            </div>
+            <div class="anime-card" data-msg="💖 Her eyes carry the galaxies, gentle & deep 💖">
+                <img class="anime-img" src="ani2.jpg">
+                <div class="photo-message"></div>
+            </div>
+            <div class="anime-card" data-msg="✨ Kindness radiates like starlight from her smile ✨">
+                <img class="anime-img" src="ani3.jpg">
+                <div class="photo-message"></div>
+            </div>
+            <div class="anime-card" data-msg="🌙 A dreamy soul, graceful like moonlight 🌙">
+                <img class="anime-img" src="ani4.jpg">
+                <div class="photo-message"></div>
+            </div>
+            <div class="anime-card" data-msg="✨ Kindness radiates like starlight from her smile ✨">
+                <img class="anime-img" src="ani5.jpg">
+                <div class="photo-message"></div>
+            </div>
+            <div class="anime-card" data-msg="🌙 A dreamy soul, graceful like moonlight 🌙">
+                <img class="anime-img" src="ani6.jpg">
+                <div class="photo-message"></div>
+            </div>
+        </div>
+        <button id="clickToWishBtn" class="btn">🎁 Click to wish 🎁</button>
+    </div>
+
+    <!-- ================== PAGE 6 : Wish box + two buttons ================= -->
+    <div id="page6" class="page" style="display: none;">
+        <h2>💫 Make a Wish 💫</h2>
+        <div class="wish-box">
+            <label style="font-weight: bold; color: #b35374;">✨ Wish here ✨</label>
+            <textarea id="wishInput" rows="3" placeholder="Type your deepest wish..."></textarea>
+        </div>
+        <button id="clickAfterWishBtn" class="btn">🌟 click here after wish 🌟</button>
+        <div class="flex-btns">
+            <button id="endSurpriseBtn" class="btn" style="background:#ffb3c6;">🎈 End of Surprise 🎈</button>
+        </div>
+    </div>
+
+    <!-- ================== PAGE 7 : Final Thank you + exit ================= -->
+    <div id="page7" class="page" style="display: none;">
+        <h2>💗 Forever & Always 💗</h2>
+        <div class="sentence" style="font-size: 1.3rem;">🤍 hope you will be with me forever like this 🤍</div>
+        <button id="thankYouExitBtn" class="btn">✨ Thank You ✨</button>
+        <footer>click thank you to finish the surprise</footer>
+    </div>
+
+    <script>
+        // -------- Global references ----------
+        const pages = {
+            1: document.getElementById('page1'),
+            2: document.getElementById('page2'),
+            3: document.getElementById('page3'),
+            4: document.getElementById('page4'),
+            5: document.getElementById('page5'),
+            6: document.getElementById('page6'),
+            7: document.getElementById('page7')
+        };
+
+        let currentPage = 1;
+
+        function showPage(pageNum) {
+            for (let i = 1; i <= 7; i++) {
+                if (pages[i]) pages[i].style.display = 'none';
+            }
+            if (pages[pageNum]) {
+                pages[pageNum].style.display = 'block';
+                currentPage = pageNum;
+            } else {
+                pages[1].style.display = 'block';
+                currentPage = 1;
+            }
+        }
+
+        // -------- Audio for background music (play on page3 -> page4) --------
+        let bgMusic = null;
+        let musicPlaying = false;
+
+        function initMusic() {
+            if (!bgMusic) {
+                // royalty free happy birthday festive short instrumental (pixabay)
+                bgMusic = new Audio('https://cdn.pixabay.com/download/audio/2022/02/02/audio_bb6c9f5a4c.mp3?filename=happy-birthday-8-bit-125761.mp3');
+                bgMusic.loop = true;
+                bgMusic.volume = 0.5;
+            }
+        }
+
+        // Play music and navigate to page 4 (as per requirement: on click play music button, navigate to page4 with music)
+        function playAndGoToPage4() {
+            initMusic();
+            if (bgMusic) {
+                bgMusic.play().catch(e => console.log("autoplay blocked? user gesture already click ensures play", e));
+                musicPlaying = true;
+            }
+            showPage(4);
+        }
+
+        // ---------- Event listeners for navigation ----------
+        // Page 1 -> Teddy Bear click -> navigate to page2
+        document.getElementById('teddyBearBtn').addEventListener('click', () => {
+            showPage(2);
+        });
+
+        // Page 2 -> surprise letter button -> page3
+        document.getElementById('surpriseLetterBtn').addEventListener('click', () => {
+            showPage(3);
+        });
+
+        // Page 3 -> Play music button -> play bg music + navigate to page4
+        document.getElementById('playMusicBtn').addEventListener('click', () => {
+            playAndGoToPage4();
+        });
+
+        // Page 4 -> memories button -> navigate to page5
+        document.getElementById('memoriesBtn').addEventListener('click', () => {
+            showPage(5);
+        });
+
+        // ---------- Page 5: Anime picture functionality (text visible on photo) ----------
+        const animeCards = document.querySelectorAll('.anime-card');
+        animeCards.forEach(card => {
+            const message = card.getAttribute('data-msg');
+            const msgDiv = card.querySelector('.photo-message');
+            if (msgDiv) msgDiv.innerText = message;
+            
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // first remove show-msg from all other cards? we can toggle only this one
+                // but requirement: "they should be a text visible on that photo expressing beauty" -> on click, text appears.
+                // We'll add class that makes message visible, and maybe auto hide after 2 seconds? But to be clear, make it visible for 2.5 sec then fade.
+                card.classList.add('show-msg');
+                setTimeout(() => {
+                    card.classList.remove('show-msg');
+                }, 2500);
+            });
+        });
+
+        // Page 5 -> click to wish button -> navigate to page6
+        document.getElementById('clickToWishBtn').addEventListener('click', () => {
+            showPage(6);
+        });
+
+        // ---------- Page 6: wish here + click after wish button (popup) + end of surprise button ----------
+        const clickAfterWishBtn = document.getElementById('clickAfterWishBtn');
+        const endSurpriseBtn = document.getElementById('endSurpriseBtn');
+        const wishTextarea = document.getElementById('wishInput');
+
+        clickAfterWishBtn.addEventListener('click', () => {
+            // popup message "your wish is sent to the universe may your wish come true." 
+            // Also user may have typed something, we just show alert.
+            let wishMsg = wishTextarea.value.trim();
+            if (wishMsg !== "") {
+                alert(`✨ "${wishMsg}" ✨\n\nYour wish is sent to the universe, may your wish come true. 🌠`);
+            } else {
+                alert("Your wish is sent to the universe, may your wish come true. 🌠");
+            }
+        });
+
+        // end of surprise button -> navigate to page 7
+        endSurpriseBtn.addEventListener('click', () => {
+            showPage(7);
+        });
+
+        // ---------- Page 7: thank you button -> exit site ----------
+        const thankYouBtn = document.getElementById('thankYouExitBtn');
+        thankYouBtn.addEventListener('click', () => {
+            // Close the site / exit: attempt window close, if fails display full screen message and blank.
+            // Most modern browsers block window.close() unless window was opened by script. We attempt and provide graceful exit.
+            // The requirement: "the site should get exit. Which means the entire site should close."
+            // We'll try to close the window/tab. If not allowed, we replace body content with goodbye message + auto clear.
+            try {
+                window.close(); 
+                // If close succeeded, done.
+            } catch(e) { /* fallback */ }
+            // Fallback: if window.close fails, show an exit overlay and remove all interactive.
+            setTimeout(() => {
+                if (window.closed !== true) {
+                    document.body.innerHTML = `
+                        <div style="background:#ffe4ec; min-height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; font-family:sans-serif; color:#b24b6e;">
+                            <div style="background:white; padding:2rem; border-radius:48px;">
+                                <h2>💖 Surprise Completed 💖</h2>
+                                <p>Thank you for being part of this magical journey.<br> You may now close this tab/window.</p>
+                                <button id="forceCloseBtn" style="background:#ffb7c5; border:none; padding:12px 24px; border-radius:40px; margin-top:12px;">Close Page</button>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('forceCloseBtn')?.addEventListener('click', () => {
+                        window.close();
+                        alert("Please close this tab manually if it doesn't close automatically.");
+                    });
+                }
+            }, 50);
+        });
+
+        // initialize page 1 visible
+        showPage(1);
+
+        // Bonus: if user navigates back using browser buttons, ensures consistency (slight)
+        window.addEventListener('pageshow', () => {
+            // just maintain current page display
+        });
+        
+        // optional: disable background music when switching away from page4? not required but doesn't harm.
+        // To avoid music interference: music continues across pages, fine.
+        // To stop music if needed, but spec doesn't require.
+        
+        // Also adjust SVG teddy button has proper role and click works on all devices
+        console.log("✨ 7-page birthday surprise ready ✨");
+    </script>
+</body>
+</html>
